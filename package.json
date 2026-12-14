@@ -1,0 +1,25 @@
+{
+  "name": "apick-restaurant-lead-finder",
+  "version": "1.0.0",
+  "description": "외식업 사업체 목록 — 음식점·외식업 사업체를 지역별로 모아 식자재·POS 영업용 리스트를 만듭니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "restaurant-lead-finder": "bin/restaurant-lead-finder.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/restaurant-lead-finder.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "lead",
+    "business"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

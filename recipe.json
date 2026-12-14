@@ -1,0 +1,119 @@
+{
+  "id": "apick-restaurant-lead-finder",
+  "bin": "restaurant-lead-finder",
+  "title": "외식업 사업체 목록",
+  "description": "음식점·외식업 사업체를 지역별로 모아 식자재·POS 영업용 리스트를 만듭니다.",
+  "usage": "",
+  "input": {
+    "type": "none"
+  },
+  "options": [
+    {
+      "name": "sido",
+      "help": "시·도 (예: 서울특별시)"
+    },
+    {
+      "name": "sigungu",
+      "help": "시·군·구"
+    },
+    {
+      "name": "keyword",
+      "help": "상호·업종 검색어"
+    },
+    {
+      "name": "page",
+      "help": "쪽 번호",
+      "default": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/biz_search_food",
+      "params": {
+        "keyword": "{opt.keyword}",
+        "sido": "{opt.sido}",
+        "sigungu": "{opt.sigungu}",
+        "page": "{opt.page}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "상호",
+      "path": [
+        "name"
+      ]
+    },
+    {
+      "name": "사업자번호",
+      "path": [
+        "biz_no"
+      ]
+    },
+    {
+      "name": "대표",
+      "path": [
+        "ceo_name"
+      ]
+    },
+    {
+      "name": "주소",
+      "path": [
+        "addr"
+      ]
+    },
+    {
+      "name": "업종",
+      "path": [
+        "industry_name"
+      ]
+    },
+    {
+      "name": "상태",
+      "path": [
+        "status_label"
+      ]
+    },
+    {
+      "name": "설립",
+      "path": [
+        "founded_at"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "items"
+    ]
+  },
+  "flags": [
+    {
+      "label": "영업 아님",
+      "when": [
+        {
+          "col": "상태",
+          "op": "ne",
+          "value": "영업"
+        },
+        {
+          "col": "처리상태",
+          "op": "eq",
+          "value": "완료"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "상태"
+    },
+    {
+      "type": "unique",
+      "col": "업종",
+      "title": "업종 수"
+    }
+  ],
+  "noInputColumn": true
+}

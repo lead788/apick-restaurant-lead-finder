@@ -1,0 +1,78 @@
+{
+  "sampleKind": "none",
+  "sampleFile": "sample.txt",
+  "sampleOptions": {
+    "sido": "서울특별시",
+    "keyword": "한식"
+  },
+  "mock": {
+    "/rest/biz_search_food": {
+      "page": 1,
+      "per_page": 10,
+      "total": 142,
+      "total_pages": 15,
+      "max_page": 1000,
+      "items": [
+        {
+          "id": "doc-01",
+          "name": "에이픽테크 주식회사",
+          "biz_no": "1234567890",
+          "ceo_name": "홍길동",
+          "addr": "서울특별시 강남구 테헤란로 1",
+          "industry_name": "소프트웨어 개발",
+          "status": "active",
+          "status_label": "영업",
+          "founded_at": "2023-01"
+        },
+        {
+          "id": "doc-02",
+          "name": "가나다상점",
+          "biz_no": "2345678901",
+          "ceo_name": "김하나",
+          "addr": "서울특별시 마포구 월드컵로 2",
+          "industry_name": "전자상거래 소매업",
+          "status": "active",
+          "status_label": "영업",
+          "founded_at": "2024-03"
+        }
+      ],
+      "cost": 20
+    }
+  },
+  "expect": {
+    "상호": "에이픽테크 주식회사",
+    "사업자번호": "1234567890"
+  },
+  "expectedRows": [
+    {
+      "상호": "에이픽테크 주식회사",
+      "사업자번호": "1234567890",
+      "대표": "홍길동",
+      "주소": "서울특별시 강남구 테헤란로 1",
+      "업종": "소프트웨어 개발",
+      "상태": "영업",
+      "설립": "2023-01",
+      "처리상태": "완료",
+      "플래그": ""
+    },
+    {
+      "상호": "가나다상점",
+      "사업자번호": "2345678901",
+      "대표": "김하나",
+      "주소": "서울특별시 마포구 월드컵로 2",
+      "업종": "전자상거래 소매업",
+      "상태": "영업",
+      "설립": "2024-03",
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/biz_search_food"
+  ],
+  "expectedFirstParams": {
+    "keyword": "한식",
+    "sido": "서울특별시",
+    "page": "1"
+  }
+}
